@@ -82,9 +82,8 @@ function update(): void {
   const viewport = window.innerHeight;
   let active = -1;
 
-  for (const section of sections) {
+  for (const [index, section] of sections.entries()) {
     const top = section.getBoundingClientRect().top;
-    const index = Number(section.dataset.era);
     if (top < viewport * 0.5) active = index;
     if (top < viewport * 0.9) {
       const target = section.querySelector<HTMLElement>('[data-reveal]');

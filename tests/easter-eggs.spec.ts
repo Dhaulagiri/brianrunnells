@@ -66,7 +66,7 @@ test('guestbook and dashboard toys work with the keyboard', async ({
 test('webring and archive links have real destinations', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'random', exact: true }).click();
-  await expect(page).toHaveURL(/#era-[1-5]$/);
+  await expect(page).toHaveURL(/#era-(?:[1-4]|6)$/);
   for (const link of await page.locator('.cn-nav a').all()) {
     await expect(link).toHaveAttribute(
       'href',

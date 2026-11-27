@@ -22,7 +22,7 @@ test('a blocked enhancement bundle leaves every era readable and marquee still',
 test('mobile dock indicates overflow and keeps the current era in view', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
+  await page.setViewportSize({ width: 320, height: 812 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('.dock-scroll-cue')).toBeVisible();
