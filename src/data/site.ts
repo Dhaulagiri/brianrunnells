@@ -80,17 +80,11 @@ export const sideProjects = {
       ],
     },
     {
-      name: 'UI-SDK — EmberBoard',
-      summary: 'A UI-SDK experiment, built as EmberBoard.',
+      name: 'Jam Cache',
+      summary:
+        'A Mac and iPhone app that files the live recordings you own by the night they were played, plays a set start to finish, and saves the jams you want to hear again.',
       links: [
-        {
-          label: 'Open EmberBoard',
-          url: 'https://ui-sdk-ember-board.vercel.app/',
-        },
-        {
-          label: 'View the source',
-          url: 'https://github.com/Dhaulagiri/ember-board',
-        },
+        { label: 'Find the jam again', url: 'https://jam-cache.vercel.app/' },
       ],
     },
   ],
