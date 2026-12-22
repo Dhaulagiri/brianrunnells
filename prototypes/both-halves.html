@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Brian Runnells: prototype A, both halves</title>
+    <link rel="stylesheet" href="shared/base.css" />
+    <link rel="stylesheet" href="shared/review.css" />
+    <script type="module" src="shared/review.js"></script>
+    <style>
+      /* One axis runs down the whole page. What Brian led is on the lit
+         ground, what he built is on the dark ground, and the moon sits where
+         they meet. Colours are sampled from his Longs Peak photograph. */
+      :root {
+        --snow: #dfe9f3;
+        --night: #141c28;
+        --pad: clamp(20px, 4vw, 64px);
+      }
+      body {
+        background: linear-gradient(90deg, var(--snow) 50%, var(--night) 50%);
+        color: var(--night);
+        font:
+          17px/1.55 'Archivo',
+          sans-serif;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .led,
+      .built {
+        padding: 0 var(--pad);
+      }
+      .led {
+        background: var(--snow);
+        color: var(--night);
+      }
+      .built {
+        background: var(--night);
+        color: var(--snow);
+      }
+      .pair p,
+      .pair li {
+        max-width: 44ch;
+      }
+
+      .hero {
+        position: relative;
+        min-height: min(100svh, 900px);
+      }
+      .hero > div {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-block: 32px 48px;
+      }
+      .hero h1 {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+      }
+      .role {
+        max-width: 26ch !important;
+      }
+      .hero .big {
+        max-width: none;
+        margin-bottom: 14px;
+        font-size: clamp(44px, 6.4vw, 104px);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.92;
+      }
+      /* Three lines on both sides, so the two headlines share a baseline. */
+      .hero .big + p {
+        min-height: 4.65em;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 4px 24px;
+      }
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        font-weight: 600;
+      }
+      .hero-moon {
+        position: absolute;
+        top: 44%;
+        left: 50%;
+        width: min(36vw, 52svh, 500px);
+        translate: -50% -56%;
+      }
+
+      .era h2 {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr 1fr;
+        font-size: clamp(34px, 4.6vw, 72px);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .era h2 span {
+        padding: 72px 0.18em 28px;
+      }
+      .era h2 span:first-child {
+        background: var(--snow);
+        text-align: right;
+      }
+      .era h2 span:last-child {
+        background: var(--night);
+        color: var(--snow);
+      }
+      .era h3 {
+        margin-bottom: 10px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.2;
+      }
+      .side {
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .era li {
+        margin-top: 12px;
+      }
+      .era p + p {
+        margin-top: 12px;
+      }
+      .era .led,
+      .era .built {
+        padding-bottom: 56px;
+      }
+
+      .whole {
+        position: relative;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 96px);
+        align-items: center;
+        padding: clamp(64px, 9vw, 128px) var(--pad);
+        background: var(--night);
+        color: var(--snow);
+      }
+      .whole img {
+        width: min(38vw, 480px);
+      }
+      .whole h2 {
+        font-size: clamp(40px, 5.6vw, 88px);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+      }
+      .whole p {
+        max-width: 46ch;
+        margin-top: 20px;
+      }
+      .whole .links {
+        justify-content: flex-start;
+        margin-top: 24px;
+      }
+
+      @media (max-width: 760px) {
+        /* On a phone the axis turns through ninety degrees, and the moon
+           with it: lit ground above, dark ground below. */
+        body {
+          background: var(--night);
+          font-size: 16px;
+        }
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          grid-template-rows: auto auto;
+          min-height: 0;
+        }
+        .hero > div {
+          justify-content: flex-start;
+          padding-block: 20px 84px;
+          gap: 20px;
+        }
+        .hero .built {
+          padding-block: 88px 28px;
+        }
+        .hero .built .links {
+          order: 2;
+          justify-content: flex-start;
+        }
+        .hero-moon {
+          position: relative;
+          grid-row: 2;
+          grid-column: 1;
+          top: 0;
+          left: 0;
+          width: 148px;
+          justify-self: center;
+          align-self: start;
+          translate: 0 -50%;
+          rotate: 90deg;
+          z-index: 1;
+        }
+        .hero .built {
+          grid-row: 2;
+          grid-column: 1;
+        }
+        .hero .big {
+          margin-bottom: 8px;
+          font-size: 42px;
+        }
+        .role {
+          max-width: none !important;
+        }
+        .era h2 {
+          display: block;
+          padding: 48px var(--pad) 20px;
+          background: var(--snow);
+        }
+        .era h2 span,
+        .era h2 span:last-child {
+          padding: 0;
+          background: none;
+          color: inherit;
+        }
+        .era h2 .sr {
+          position: static;
+          clip-path: none;
+          font-style: normal;
+          white-space: pre;
+        }
+        .hero .big + p {
+          min-height: 0;
+        }
+        .era .led {
+          padding-bottom: 36px;
+        }
+        .era .built {
+          padding-block: 32px 44px;
+        }
+        .whole {
+          grid-template-columns: 1fr;
+        }
+        .whole img {
+          width: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="pair hero">
+        <div class="led">
+          <div>
+            <h1>Brian Runnells</h1>
+            <p class="role">
+              Design engineering leader at HashiCorp, now part of IBM
+            </p>
+            <p class="gap">
+              <b>Gap: your title.</b> "Design engineering leader" is a
+              description, taken from the organization you run.
+            </p>
+          </div>
+          <div>
+            <p class="big">Leads the&nbsp;team.</p>
+            <p>
+              Nearly 40 people in design engineering. More than 100 designers
+              and engineers have built on Helios, the design system we made.
+            </p>
+          </div>
+        </div>
+        <img
+          class="hero-moon"
+          data-whimsy
+          src="assets/moon-quarter.webp"
+          width="1000"
+          height="1000"
+          alt=""
+        />
+        <div class="built">
+          <nav class="links" aria-label="Start here">
+            <a href="https://brianrunnells.com/work/helios/"
+              >Helios case study</a
+            >
+            <a href="https://www.linkedin.com/in/brianrunnells">Get in touch</a>
+          </nav>
+          <div>
+            <p class="big">Builds the&nbsp;thing.</p>
+            <p>
+              884 commits to Helios, HashiCorp’s open source design system. Now
+              building components that people and AI agents can both use.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section class="era pair" aria-labelledby="now">
+        <h2 id="now"><span>20</span><span>26</span></h2>
+        <div class="led">
+          <p class="side">Led</p>
+          <h3>Moving a product suite to IBM Carbon, a piece at a time</h3>
+          <p>
+            Teams across Terraform, HCP and the rest of the suite can adopt it
+            alongside their product work. Nobody has to stop and rewrite an app.
+          </p>
+        </div>
+        <div class="built">
+          <p class="side">Built</p>
+          <h3>Ember components, and a test of what AI does with them</h3>
+          <ul>
+            <li>
+              <a href="https://github.com/Dhaulagiri/ui-sdk-ember"
+                >ember-ui-sdk</a
+              >: keyboard, focus and ARIA behavior for Ember components, checked
+              with the original project’s own tests.
+            </li>
+            <li>
+              <a href="https://github.com/Dhaulagiri/ember-a2ui">ember-a2ui</a>:
+              lets an AI agent send a working interface to an Ember app.
+            </li>
+            <li>
+              <a href="https://github.com/Dhaulagiri/ember-board">ember-board</a
+              >: has AI build the same interface with and without the
+              components, then grades both with a keyboard.
+            </li>
+          </ul>
+          <p class="gap">
+            <b>Gap: what you learned.</b> The benchmark exists, but I found no
+            published results. One finding here would be your most current
+            proof.
+          </p>
+        </div>
+      </section>
+
+      <section class="era pair" aria-labelledby="helios">
+        <h2 id="helios">
+          <span>2021</span><span><i class="sr"> to </i>25</span>
+        </h2>
+        <div class="led">
+          <p class="side">Led</p>
+          <h3>Replaced the old design system, against real pushback</h3>
+          <p>
+            Design and code had drifted apart and adoption was uneven. I argued
+            for starting over, then hired designers, engineers and accessibility
+            specialists into one team to do it.
+          </p>
+          <p>
+            More than 100 designers and engineers built on Helios, across
+            roughly eight products.
+          </p>
+          <p>
+            <a href="https://brianrunnells.com/work/helios/"
+              >What it cost, and why it was worth it</a
+            >
+          </p>
+          <p class="gap">
+            <b>Gap: a voice that isn’t yours.</b> One sentence from someone who
+            was on the team, or someone who had to be convinced.
+          </p>
+        </div>
+        <div class="built">
+          <p class="side">Built</p>
+          <h3>The plumbing nobody sees until it breaks</h3>
+          <p>
+            In 2022, before Helios went public, I opened 123 pull requests:
+            moving the icons into the shared repository, automating releases,
+            setting up linting and visual tests.
+          </p>
+          <p>
+            I’m still its fifth most frequent committer. The four ahead of me
+            did more, and
+            <a
+              href="https://github.com/hashicorp/design-system/graphs/contributors"
+              >you can see their names</a
+            >.
+          </p>
+        </div>
+      </section>
+
+      <section class="era pair" aria-labelledby="heroku">
+        <h2 id="heroku">
+          <span>2015</span><span><i class="sr"> to </i>21</span>
+        </h2>
+        <div class="led">
+          <p class="side">Led</p>
+          <h3>More than 20 people at Heroku</h3>
+          <p>
+            Across the Dashboard, the command line and oclif, helping teams
+            build on shared developer tools.
+          </p>
+          <p class="gap">
+            <b>Gap: a mistake.</b> Going from engineer to running 20 people is
+            where a specific lesson would be most believable.
+          </p>
+        </div>
+        <div class="built">
+          <p class="side">Built</p>
+          <h3>The Dashboard’s shared components, and much faster tests</h3>
+          <p>
+            Test runs got 90% shorter. On the side, I sent fixes to Ember
+            itself, the framework underneath it all.
+          </p>
+        </div>
+      </section>
+
+      <section class="era pair" aria-labelledby="narc">
+        <h2 id="narc">
+          <span>2007</span><span><i class="sr"> to </i>15</span>
+        </h2>
+        <div class="led">
+          <p class="side">Led</p>
+          <h3>ClimbingNarc, and its opinionated readers</h3>
+          <p>
+            1,332 posts and 9,574 comments. In 2010 Splitter Choss called it
+            “arguably the most popular climbing blog out there”. It also got me
+            on the microphone, calling national championships live.
+          </p>
+          <p>
+            <a href="https://climbingnarc.com/">Read the archive</a>
+          </p>
+        </div>
+        <div class="built">
+          <p class="side">Built</p>
+          <h3>Whatever the climbing internet was missing</h3>
+          <p>
+            The blog, then live scoring for climbing competitions, including one
+            held above a swimming pool. By day, frontend work through the IE6
+            years, which built character.
+          </p>
+        </div>
+      </section>
+
+      <section class="era pair" aria-labelledby="geo" data-whimsy>
+        <h2 id="geo"><span>19</span><span>90s</span></h2>
+        <div class="led">
+          <p class="side">Led</p>
+          <h3>Myself, mostly to the computer</h3>
+        </div>
+        <div class="built">
+          <p class="side">Built</p>
+          <h3>A GeoCities page with a guestbook and a marquee or three</h3>
+        </div>
+      </section>
+
+      <section class="whole" aria-labelledby="whole">
+        <img
+          data-whimsy
+          src="assets/moon-full.webp"
+          width="1000"
+          height="1000"
+          alt=""
+          loading="lazy"
+        />
+        <div>
+          <h2 id="whole">You’d get both&nbsp;halves.</h2>
+          <p>
+            I’m most useful where design, engineering and the people doing both
+            have to work as one thing.
+          </p>
+          <p data-whimsy>
+            The next full moon is
+            <span data-next-full>Wednesday, December 23</span>. I’ll be outside,
+            but I’ll write back.
+          </p>
+          <p class="gap">
+            <b>Gap: a direct contact.</b> LinkedIn is the only one I have.
+          </p>
+          <nav class="links" aria-label="Contact and profiles">
+            <a href="https://www.linkedin.com/in/brianrunnells"
+              >Get in touch on LinkedIn</a
+            >
+            <a href="https://github.com/Dhaulagiri">GitHub</a>
+            <a href="https://x.com/climbingnarc">X</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

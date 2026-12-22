@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Brian Runnells: prototype C, the decision</title>
+    <link rel="stylesheet" href="shared/base.css" />
+    <link rel="stylesheet" href="shared/review.css" />
+    <script type="module" src="shared/review.js"></script>
+    <style>
+      /* One hard decision, told properly. The page is the sky from Brian's
+         photograph of Longs Peak, and the moon is a full stop. */
+      :root {
+        --sky: #2189d3;
+        --ink: #07121f;
+        --snow: #eef4fa;
+        --pad: clamp(20px, 6vw, 104px);
+      }
+      body {
+        background: var(--snow);
+        color: var(--ink);
+        font:
+          20px/1.6 'Newsreader',
+          Georgia,
+          serif;
+      }
+      .open {
+        background: var(--sky);
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 24px;
+        padding: 24px var(--pad);
+        font-size: 18px;
+      }
+      .bar b {
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .bar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+      }
+      .bar a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+      }
+      h1 {
+        max-width: 17ch;
+        padding: clamp(24px, 6vw, 88px) var(--pad) 0;
+        font-size: clamp(40px, 7.2vw, 116px);
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 0.96;
+      }
+      .stop {
+        display: inline-block;
+        width: 0.3em;
+        height: 0.3em;
+        margin-left: 0.06em;
+        vertical-align: baseline;
+      }
+      .plain-stop {
+        display: none;
+      }
+      html.plain .plain-stop {
+        display: inline;
+      }
+      .stand {
+        max-width: 38em;
+        padding: 28px var(--pad) 0;
+        box-sizing: content-box;
+        font-size: clamp(18px, 1.6vw, 23px);
+        line-height: 1.45;
+      }
+      .open .gap {
+        margin-inline: var(--pad);
+      }
+      /* The photograph's own sky fades into the page's. */
+      .peak {
+        width: 100%;
+        height: clamp(300px, 52vw, 760px);
+        margin-top: 8px;
+        object-fit: cover;
+        object-position: 50% 35%;
+        mask-image: linear-gradient(transparent, #000 22%);
+      }
+
+      article {
+        padding: clamp(56px, 8vw, 120px) var(--pad) 0;
+      }
+      .part {
+        display: grid;
+        grid-template-columns: minmax(0, 34em) minmax(0, 17em);
+        gap: 24px clamp(32px, 6vw, 104px);
+        margin-bottom: clamp(56px, 7vw, 104px);
+      }
+      .part h2 {
+        grid-column: 1 / -1;
+        max-width: 20ch;
+        font-size: clamp(32px, 4vw, 58px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.04;
+      }
+      .part p + p {
+        margin-top: 1em;
+      }
+      aside {
+        font-size: 17px;
+        line-height: 1.5;
+      }
+      aside strong {
+        display: block;
+        font-size: 46px;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+      aside div + div {
+        margin-top: 20px;
+      }
+
+      .rest {
+        padding: clamp(56px, 7vw, 104px) var(--pad);
+        background: var(--sky);
+      }
+      .rest h2 {
+        font-size: clamp(32px, 4vw, 58px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.04;
+      }
+      .rest dl {
+        max-width: 60em;
+        margin-top: 32px;
+      }
+      .rest dl div {
+        display: grid;
+        grid-template-columns: 9em minmax(0, 1fr);
+        gap: 4px 24px;
+        padding: 16px 0;
+        border-top: 1px solid var(--ink);
+      }
+
+      .end {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 40px;
+        align-items: center;
+        padding: clamp(64px, 9vw, 136px) var(--pad);
+        background: var(--ink);
+        color: var(--snow);
+      }
+      .end h2 {
+        max-width: 13ch;
+        font-size: clamp(40px, 6vw, 96px);
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 0.96;
+      }
+      .end p {
+        max-width: 34em;
+        margin-top: 24px;
+      }
+      .end nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 28px;
+        margin-top: 24px;
+      }
+      .end nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+      }
+      .end img {
+        width: min(34vw, 420px);
+      }
+
+      @media (max-width: 760px) {
+        body {
+          font-size: 18px;
+        }
+        .bar {
+          padding-block: 16px;
+          font-size: 16px;
+        }
+        .bar b {
+          width: 100%;
+        }
+        .part,
+        .end,
+        .rest dl div {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .end img {
+          width: 220px;
+          grid-row: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="open">
+        <div class="bar">
+          <b>Brian Runnells</b>
+          <nav aria-label="Start here">
+            <a href="https://brianrunnells.com/work/helios/"
+              >Helios case study</a
+            >
+            <a href="https://www.linkedin.com/in/brianrunnells">Get in touch</a>
+          </nav>
+        </div>
+        <h1>
+          HashiCorp already had a design system. I argued for starting
+          <span style="white-space: nowrap"
+            >over<img
+              class="stop"
+              data-whimsy
+              src="assets/moon-full.webp"
+              width="1000"
+              height="1000"
+              alt="."
+            /><span class="plain-stop">.</span></span
+          >
+        </h1>
+        <p class="stand">
+          I lead nearly 40 people in design engineering there, now as part of
+          IBM. More than 100 designers and engineers went on to build with the
+          replacement, Helios. Here’s how it went.
+        </p>
+        <p class="gap">
+          <b>Gap: your title</b>, and your permission to lead with this story.
+        </p>
+        <img
+          class="peak"
+          src="assets/longs-dawn.webp"
+          width="1600"
+          height="1068"
+          alt="The Diamond on Longs Peak before dawn"
+        />
+      </header>
+
+      <article>
+        <section class="part">
+          <h2>The case for starting over</h2>
+          <div>
+            <p>
+              I joined in 2021 to build the design system and accessibility
+              practice. How to do that was an open question.
+            </p>
+            <p>
+              The system we had was hard to scale. Its designs and its code
+              didn’t match, and some teams used it while others didn’t. We could
+              keep extending it, or replace it. I pushed to replace it.
+            </p>
+          </div>
+          <aside>
+            <p class="gap" style="margin-top: 0">
+              <b>Gap: the moment you knew.</b> A meeting, a bug, a screen that
+              looked wrong. This paragraph is a summary, and it needs a scene.
+            </p>
+          </aside>
+        </section>
+
+        <section class="part">
+          <h2>Not everyone agreed</h2>
+          <div>
+            <p>
+              The pushback was significant. Starting over meant spending time on
+              a replacement before anyone could use it. Then teams would have to
+              migrate.
+            </p>
+            <p>
+              So we built a dashboard that showed Helios next to the components
+              it was replacing. We could see who had moved, who hadn’t, and
+              where to go and help.
+            </p>
+          </div>
+          <aside>
+            <p class="gap" style="margin-top: 0">
+              <b>Gap: who needed convincing, and what changed their minds.</b>
+            </p>
+          </aside>
+        </section>
+
+        <section class="part">
+          <h2>One team, so nobody could throw it over a wall</h2>
+          <div>
+            <p>
+              I hired engineers, designers and accessibility specialists into
+              the same group. That team owned the Figma library and the code
+              together, so when the two disagreed, it was ours to sort out.
+            </p>
+            <p>
+              I also recruited the leader who built HashiCorp’s accessibility
+              practice, then backed her while she did it.
+            </p>
+            <p>
+              And I did some of the plumbing. In 2022, before Helios went
+              public, I opened 123 pull requests, mostly releases, linting,
+              icons and tests. I’m still the project’s fifth most frequent
+              committer.
+            </p>
+          </div>
+          <aside>
+            <div><strong>884</strong> of Helios’s commits are mine</div>
+            <div>
+              <a
+                href="https://github.com/hashicorp/design-system/graphs/contributors"
+                >See who did the rest</a
+              >
+            </div>
+          </aside>
+        </section>
+
+        <section class="part">
+          <h2>What it cost, and what we got</h2>
+          <div>
+            <p>
+              A component wasn’t done until it was documented, accessible and
+              matched in Figma. That took longer than shipping the code alone.
+              Sometimes a product team had to wait for us, and sometimes we told
+              them no.
+            </p>
+            <p>
+              Helios opened to everyone in January 2023. That team is now part
+              of a larger organization, and the next migration, to IBM Carbon,
+              is happening a piece at a time so that nobody has to stop and
+              rewrite an app.
+            </p>
+            <p>
+              <a href="https://brianrunnells.com/work/helios/"
+                >Read the full case study</a
+              >
+            </p>
+          </div>
+          <aside>
+            <div>
+              <strong>100+</strong> designers and engineers building on it
+            </div>
+            <div><strong>20,000+</strong> component instances tracked</div>
+            <p class="gap">
+              <b>Gap: a quote</b> from someone who had to wait, or was told no.
+            </p>
+          </aside>
+        </section>
+      </article>
+
+      <section class="rest">
+        <h2>Also me</h2>
+        <dl>
+          <div>
+            <dt>This autumn</dt>
+            <dd>
+              Open source
+              <a href="https://github.com/Dhaulagiri/ui-sdk-ember"
+                >Ember components</a
+              >
+              and
+              <a href="https://github.com/Dhaulagiri/ember-board"
+                >a benchmark</a
+              >
+              that checks whether the interfaces AI builds work with a keyboard.
+            </dd>
+          </div>
+          <div>
+            <dt>2015 to 2021</dt>
+            <dd>
+              Heroku. Built the Dashboard’s shared components, made test runs
+              90% shorter, then led more than 20 people.
+            </dd>
+          </div>
+          <div>
+            <dt>2007 to 2015</dt>
+            <dd>
+              <a href="https://climbingnarc.com/">ClimbingNarc</a>, “arguably
+              the most popular climbing blog out there” according to Splitter
+              Choss. 1,332 posts and 9,574 comments, some of them polite.
+            </dd>
+          </div>
+          <div data-whimsy>
+            <dt>The 1990s</dt>
+            <dd>GeoCities. There was a marquee. There were several.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="end">
+        <div>
+          <h2>Got a decision like that coming up?</h2>
+          <p>I’d like to hear about it.</p>
+          <p data-whimsy>
+            Any time but the evening of
+            <span data-next-full>Wednesday, December 23</span>. Full moon. I’ll
+            be outside.
+          </p>
+          <p class="gap">
+            <b>Gap: a direct contact.</b> LinkedIn is the only one I have.
+          </p>
+          <nav aria-label="Contact and profiles">
+            <a href="https://www.linkedin.com/in/brianrunnells"
+              >Get in touch on LinkedIn</a
+            >
+            <a href="https://github.com/Dhaulagiri">GitHub</a>
+            <a href="https://x.com/climbingnarc">X</a>
+          </nav>
+        </div>
+        <img
+          data-whimsy
+          src="assets/moon-full.webp"
+          width="1000"
+          height="1000"
+          alt=""
+          loading="lazy"
+        />
+      </section>
+    </main>
+  </body>
+</html>

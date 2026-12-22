@@ -1,0 +1,58 @@
+/* Scaffolding for reviewing the prototypes. None of this is part of a design. */
+.review {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: center;
+  padding: 8px 20px;
+  background: #ffe14d;
+  color: #111;
+  font:
+    600 13px/1.4 system-ui,
+    sans-serif;
+}
+.review a,
+.review button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.review [aria-current] {
+  text-decoration: none;
+}
+.review [aria-pressed='true'] {
+  padding-inline: 8px;
+  background: #111;
+  color: #ffe14d;
+}
+html.clean .review,
+html.no-gaps .gap {
+  display: none;
+}
+.gap {
+  max-width: 60ch;
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  border: 2px dashed #8a6d00;
+  background: #fff6c9;
+  color: #2b2200;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  letter-spacing: 0;
+}
+.gap b {
+  font-weight: 700;
+}
+/* "No moon, no jokes": the case has to stand up without the charm. */
+html.plain [data-whimsy] {
+  display: none !important;
+}
