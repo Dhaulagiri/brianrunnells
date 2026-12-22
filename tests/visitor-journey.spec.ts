@@ -20,7 +20,7 @@ test('visitors can discover current work and a contact destination immediately',
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/work\/helios\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Building Helios.',
+    'HashiCorp already had a design system. I argued for starting over.',
   );
   await page.goBack();
   const jump = page.getByRole('link', { name: 'Jump to today' });

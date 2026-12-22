@@ -1,13 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
-import { heliosCaseStudy as story, profile } from '../../data/site';
+import { heliosCaseStudy as story, heroImage, profile } from '../../data/site';
 import { repoStats, formatReleaseMonth } from '../../lib/repo-stats';
 
 /* Read at build time, with baked fallbacks, so the page can say what the
    repository has actually done rather than only that it exists. */
 const stats = await repoStats();
 const latestRelease = formatReleaseMonth(stats.latestRelease);
+
+/* The last full stop is set as a moon. It stays in the text, so it is still
+   there for a screen reader, a search engine or a copy and paste. */
+const words = story.heading.replace(/\.$/, '').split(' ');
+const lastWord = words.pop();
 ---
 
 <Base title={story.title} description={story.description}>
@@ -24,7 +28,13 @@ const latestRelease = formatReleaseMonth(stats.latestRelease);
     <article aria-labelledby="case-title">
       <div class="case-hero">
         <div class="case-width">
-          <h1 id="case-title">{story.heading}</h1>
+          <h1 id="case-title">
+            {words.join(' ').replace(' I ', ' I\u00a0')}{' '}
+            <span class="case-last">
+              {lastWord}
+              <span class="case-moon">.</span>
+            </span>
+          </h1>
           <p class="case-introduction">{story.introduction}</p>
           <p class="case-role">{story.role}</p>
           <ul class="case-jump" aria-label="The published work">
@@ -39,10 +49,14 @@ const latestRelease = formatReleaseMonth(stats.latestRelease);
           <a class="case-read" href="#rooted-in-reality">
             Read the story <span aria-hidden="true">↓</span>
           </a>
-          <span class="case-emblem" aria-hidden="true">
-            <Icon name="helios" />
-          </span>
         </div>
+        <img
+          class="case-peak"
+          src={heroImage.src}
+          alt={heroImage.alt}
+          width={heroImage.width}
+          height={heroImage.height}
+        />
       </div>
 
       <div class="case-paper">
@@ -162,6 +176,15 @@ const latestRelease = formatReleaseMonth(stats.latestRelease);
     width: min(1120px, calc(100% - 2 * var(--gutter)));
     margin-inline: auto;
   }
+  /* The sky is sampled from the photograph at the foot of the hero, so the
+     page runs into the picture without an edge. Text on it is ink: white
+     would only reach 3.8:1. */
+  .case-header,
+  .case-hero {
+    --focus-ring: var(--ink);
+    background: #2189d3;
+    color: var(--ink);
+  }
   .case-header {
     display: flex;
     justify-content: space-between;
@@ -169,7 +192,6 @@ const latestRelease = formatReleaseMonth(stats.latestRelease);
     flex-wrap: wrap;
     gap: 12px 24px;
     padding: 24px var(--gutter);
-    border-bottom: 1px solid var(--edge);
   }
   .case-name {
     font: 28px var(--serif);
@@ -189,25 +211,58 @@ const latestRelease = formatReleaseMonth(stats.latestRelease);
     min-height: 36px;
   }
   .case-hero {
-    padding: clamp(56px, 8vw, 112px) 0 64px;
+    padding-top: clamp(24px, 3vw, 44px);
   }
   .case-hero .case-width {
     position: relative;
+    z-index: 1;
   }
   h1 {
-    font: clamp(64px, 10vw, 124px)/1.06 var(--serif);
-    letter-spacing: -0.035em;
-    margin: 20px 0 28px;
+    max-width: 17ch;
+    font: clamp(44px, 7.4vw, 106px)/0.98 var(--serif);
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    text-wrap: balance;
+  }
+  .case-last {
+    white-space: nowrap;
+  }
+  .case-moon {
+    display: inline-block;
+    width: 0.24em;
+    height: 0.24em;
+    margin-left: 0.05em;
+    overflow: hidden;
+    background: url('../../assets/images/moon-full-stop.webp') center / contain
+      no-repeat;
+    color: transparent;
+  }
+  /* Without the picture there still has to be a full stop. */
+  @media (forced-colors: active) {
+    .case-moon {
+      width: auto;
+      height: auto;
+      background: none;
+      color: CanvasText;
+    }
+  }
+  .case-peak {
+    width: 100%;
+    height: clamp(260px, 46vw, 680px);
+    /* The top of the picture is faded out, so it can tuck under the links. */
+    margin-top: clamp(-88px, -5vw, -8px);
+    object-fit: cover;
+    object-position: 50% 35%;
+    mask-image: linear-gradient(transparent, #000 22%);
   }
   .case-introduction {
-    max-width: 37ch;
-    font-size: clamp(20px, 2.5vw, 28px);
-    line-height: 1.55;
+    max-width: 46ch;
+    font-size: clamp(18px, 1.8vw, 24px);
+    line-height: 1.5;
     text-wrap: pretty;
   }
   .case-role {
     max-width: 64ch;
-    color: var(--muted);
     font: 12px/1.9 var(--mono);
     margin-top: 28px;
   }
@@ -215,33 +270,19 @@ const latestRelease = formatReleaseMonth(stats.latestRelease);
     display: flex;
     flex-wrap: wrap;
     gap: 8px 28px;
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid var(--edge);
+    margin-top: 16px;
   }
   .case-jump a {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     min-height: 40px;
-    color: var(--accent);
     font: 13px/1.6 var(--mono);
     text-decoration: underline;
     text-underline-offset: 0.3em;
   }
   .case-read {
-    margin-top: 20px;
-    color: var(--accent);
-  }
-  .case-emblem {
-    position: absolute;
-    top: 36px;
-    right: 0;
-    color: var(--accent);
-  }
-  .case-emblem :global(svg) {
-    width: clamp(100px, 14vw, 180px);
-    height: auto;
+    margin-top: 4px;
   }
   /* Spike: the case study's own chrome, expressed as the kind of token layer
      it is a case study about. Nothing below this block names a raw value. */
@@ -464,20 +505,12 @@ const latestRelease = formatReleaseMonth(stats.latestRelease);
     padding-block: 32px;
     color: var(--muted);
   }
-  @media (max-width: 920px) {
-    .case-emblem {
-      display: none;
-    }
-  }
   @media (max-width: 620px) {
     .case-header {
       padding-block: 16px;
     }
     .case-back {
       font-size: 11px;
-    }
-    .case-hero {
-      padding-bottom: 40px;
     }
     dl {
       grid-template-columns: 1fr;

@@ -41,7 +41,9 @@ export const profile = {
 };
 
 export const heroImage = {
-  src: '/images/longs-dawn.jpeg',
+  src: '/images/longs-dawn.webp',
+  width: 1600,
+  height: 1068,
   alt: 'The Diamond on Longs Peak before dawn',
 };
 
@@ -306,9 +308,10 @@ export const heliosCaseStudy = {
     'How we built HashiCorp’s Helios Design System, from replacing the old system to supporting product teams across the company.',
   back: { label: 'Back to the timeline', url: '/#era-4' },
   kicker: 'Case study · HashiCorp',
-  heading: 'Building Helios.',
+  /* The page sets the final full stop as a full moon. */
+  heading: 'HashiCorp already had a design system. I argued for starting over.',
   introduction:
-    'I joined HashiCorp in 2021 to build the design system and accessibility practice. How we would do that was still an open question. I pushed to replace the existing system and hired and led the team behind Helios across engineering, design, and accessibility.',
+    'I joined in 2021 to build the design system and accessibility practice. How we would do that was still an open question. I pushed to replace what was there, then hired and led the team behind its replacement, Helios.',
   role: 'Public launch · January 2023',
   outcomesLabel: 'Helios in use',
   outcomes: [

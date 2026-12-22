@@ -7,7 +7,7 @@ test('the timeline leads into the Helios story and back', async ({ page }) => {
   await page.locator('.hc-case-study').click();
   await expect(page).toHaveURL(/\/work\/helios\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Building Helios.',
+    story.heading,
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',

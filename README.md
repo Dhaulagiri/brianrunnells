@@ -76,10 +76,10 @@ Playwright uses the Chrome already installed on the machine (`channel:
 
 ## Images
 
-`public/images/longs-dawn.jpeg` is the hero photograph and
-`public/images/climbingnarc-logo.jpg` is the ClimbingNarc mark. The hero is
-optional at build time: without it the hero falls back to its gradient rather
-than rendering a broken image.
+`public/images/longs-dawn.webp` opens the Helios case study, and the full-size
+`longs-dawn.jpeg` is behind the GeoCities “Climbing Pix” link.
+`public/images/climbingnarc-logo.jpg` is the ClimbingNarc mark. The still moons
+in `src/assets/images` are rendered from NASA data by `scripts/render-moon.py`.
 
 `public/images/moon-albedo.jpg` is the lunar texture used by the WebGL moon. It
 is `lroc_color_poles_1k.jpg` from NASA's Scientific Visualization Studio CGI
