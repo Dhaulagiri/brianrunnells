@@ -21,6 +21,15 @@ import { profile } from '../data/site';
     </div>
     <div class="intro-summary">
       <p class="intro-bio">{profile.introduction}</p>
+      <div class="intro-halves">
+        {profile.halves.map((half) => (
+          <div class="intro-half">
+            <h2>{half.claim}</h2>
+            <p>{half.evidence}</p>
+          </div>
+        ))}
+        <span class="intro-moon" aria-hidden="true"></span>
+      </div>
       <nav
         class="intro-actions"
         aria-label={profile.featuredWork.navigationLabel}
@@ -60,31 +69,56 @@ import { profile } from '../data/site';
     position: relative;
     isolation: isolate;
   }
-  /* Put the case study beside the introduction so readers can find a concrete
-     example before choosing whether to explore the whole timeline. */
-  .intro-summary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 10px 32px;
-    margin-top: 10px;
-  }
   .intro-bio {
     max-width: 58ch;
+    margin-top: 6px;
     color: var(--muted);
     font-size: 14px;
     line-height: 1.55;
     text-wrap: pretty;
   }
-  .intro-actions {
+  /* Leading on one side, building on the other, and a half moon where they
+     meet. The one at the bottom of the page is full. */
+  .intro-halves {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 clamp(24px, 4vw, 64px);
+    margin-top: 16px;
+  }
+  .intro-moon {
     grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
+    grid-row: 1;
+    width: clamp(132px, 15vw, 220px);
+    aspect-ratio: 1;
+    background: url('../assets/images/moon-half.webp') center / contain
+      no-repeat;
+  }
+  .intro-half:nth-child(2) {
+    grid-column: 3;
+  }
+  .intro-half h2 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .intro-half p {
+    max-width: 44ch;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .intro-actions {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
     max-width: 100%;
-    gap: 4px;
+    gap: 4px 24px;
+    margin-top: 20px;
   }
   .intro-actions a {
     display: inline-flex;
@@ -113,17 +147,27 @@ import { profile } from '../data/site';
     padding: 4px 0;
     color: var(--muted);
   }
+  /* Stacked, the halves are above and below each other, so the moon turns to
+     match: dark beside leading, lit beside building. */
   @media (max-width: 720px) {
-    .intro-summary {
-      grid-template-columns: minmax(0, 1fr);
-      justify-items: start;
+    .intro-halves {
+      grid-template-columns: minmax(0, 1fr) 76px;
+      gap: 20px 16px;
+      margin-top: 20px;
     }
-    .intro-actions {
+    .intro-half,
+    .intro-half:nth-child(2) {
       grid-column: 1;
     }
-    .intro-actions {
-      grid-row: auto;
-      margin-top: 4px;
+    .intro-half p {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    .intro-moon {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      width: 76px;
+      rotate: 90deg;
     }
   }
 </style>

@@ -14,6 +14,23 @@ export const profile = {
   /** Two lines, not a paragraph: who, then how to read the page. */
   introduction:
     'I build design systems, developer tools, and the teams behind them. Currently frontend engineering and design at HashiCorp, now part of IBM.',
+  /**
+   * The two halves of the job, either side of a half moon. Work evidence only:
+   * after-hours projects belong further down. Sources for the figures are in
+   * docs/helios-content-notes.md.
+   */
+  halves: [
+    {
+      claim: 'I lead the team.',
+      evidence:
+        'Nearly 40 people in design engineering. More than 100 designers and engineers have built on Helios, the design system we made.',
+    },
+    {
+      claim: 'I build the thing.',
+      evidence:
+        '884 commits to Helios, from its release pipeline to its icons. Before that, the shared components behind Heroku’s Dashboard.',
+    },
+  ],
   featuredWork: {
     label: 'Read the Helios case study',
     url: '/work/helios/',

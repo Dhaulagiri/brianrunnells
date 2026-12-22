@@ -8,6 +8,10 @@ test('visitors can discover current work and a contact destination immediately',
   await expect(page.locator('.intro-summary')).toContainText(
     'HashiCorp, now part of IBM',
   );
+  // Both halves of the job, and the evidence for them, before any scrolling.
+  for (const half of await page.locator('.intro-half').all())
+    await expect(half).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.intro-half')).toHaveCount(2);
   const caseStudy = page.getByRole('link', {
     name: 'Read the Helios case study',
   });
