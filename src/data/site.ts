@@ -106,6 +106,25 @@ export const sideProjects = {
         { label: 'Find the jam again', url: 'https://jam-cache.vercel.app/' },
       ],
     },
+    {
+      name: 'Ember, for people and agents',
+      summary:
+        'Open source components that handle the keyboard and screen reader work, a renderer for interfaces sent by AI agents, and a test of whether the ones AI builds can be used without a mouse.',
+      links: [
+        {
+          label: 'ember-ui-sdk',
+          url: 'https://github.com/Dhaulagiri/ui-sdk-ember',
+        },
+        {
+          label: 'ember-a2ui',
+          url: 'https://github.com/Dhaulagiri/ember-a2ui',
+        },
+        {
+          label: 'ember-board',
+          url: 'https://github.com/Dhaulagiri/ember-board',
+        },
+      ],
+    },
   ],
 };
 
