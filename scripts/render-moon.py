@@ -1,4 +1,4 @@
-"""Render the prototype moons from NASA's CGI Moon Kit.
+"""Render the still moons in src/assets/images from NASA's CGI Moon Kit.
 
 Usage: python render-moon.py <lroc_color_poles_4k.tif> <ldem_16_uint.tif> <out>
 Needs numpy and pillow. Sources: https://svs.gsfc.nasa.gov/4720/
@@ -8,6 +8,9 @@ the way it came, so a full moon is nearly as bright at the edge as the middle.
 Lambert shading darkens the edge and makes it look like a ball. Surface normals
 come from the laser altimeter map, which is what raises craters along the
 terminator.
+
+The site uses the quarter render at 480px (moon-half.webp) and the full one at
+120px (moon-full-stop.webp).
 """
 import sys
 import numpy as np
