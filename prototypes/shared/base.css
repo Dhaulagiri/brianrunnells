@@ -2,7 +2,7 @@
   font-family: 'Archivo';
   font-weight: 400 900;
   font-display: swap;
-  src: url('../../src/assets/fonts/archivo-latin.woff2') format('woff2');
+  src: url('../assets/archivo-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Newsreader';

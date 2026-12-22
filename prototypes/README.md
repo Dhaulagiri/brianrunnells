@@ -1,10 +1,11 @@
 # Three homepage options
 
-Throwaway prototypes for a homepage that leads with Brian's work. They aren't part of the Astro build and don't deploy.
+Throwaway prototypes for a homepage that leads with Brian's work. Vercel preview deployments serve them
+at `/prototypes/`. Production, local and CI builds leave them out.
 
 ```sh
 python3 -m http.server 4398   # from the repository root
-open http://localhost:4398/prototypes/both-halves.html
+open http://localhost:4398/prototypes/
 ```
 
 The yellow bar switches between prototypes, hides the gap notes, and removes the
