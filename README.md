@@ -16,6 +16,37 @@ pnpm install
 pnpm dev
 ```
 
+## Project sites
+
+Side projects get their own subdomain and their own design. Each site's source
+lives in its project's repository, under `site/`, and deploys from there as its
+own Vercel project, so it can look like anything and break without taking the
+timeline down with it. This site is the hub that links them.
+
+| Site                          | Source                              |
+| ----------------------------- | ----------------------------------- |
+| `brianrunnells.com`           | this repository                     |
+| `jam-cache.brianrunnells.com` | `site/` in the Jam Cache repository |
+| `3dpo.brianrunnells.com`      | `site/` in the 3-DPO repository     |
+
+What holds them together is small on purpose:
+
+- `sideProjects` in `src/data/site.ts` lists every project. Links to a subdomain
+  open in place; links that leave get a new tab.
+- Every project site opens with the same breadcrumb, Brian Runnells / Side
+  projects / this project, in its own type and colour.
+- `https://brianrunnells.com/#projects` is the address they link back to. Era
+  ids are numbered and can move; this one should not.
+
+To add one: build it in the project's repository with that breadcrumb, import
+the repository in Vercel with Root Directory `site`, add
+`<name>.brianrunnells.com` under Domains, then list it in `sideProjects`. List
+it last, so the homepage never links to a site that isn't there yet.
+
+They are separate deployments rather than host-based rewrites in one because
+Vercel serves a matching file before it considers a rewrite, so every subdomain
+would get the timeline's `index.html` at `/`.
+
 ## Formatting
 
 Run `pnpm format` to format source and documentation, or `pnpm format:check`
@@ -101,7 +132,9 @@ image URLs all use that origin.
 SITE_URL=https://brianrunnells.com pnpm build
 ```
 
-The site is now a single page. The previous `/about/`, `/projects/`, and
+Project subdomains deploy separately; see [Project sites](#project-sites).
+
+The main site is a timeline plus the Helios case study. The previous `/about/`, `/projects/`, and
 `/work/<slug>/` routes have been removed; review whether hosting should redirect
 them to `/` before switching production. Hosting should serve the generated
 `404.html` for missing URLs.
