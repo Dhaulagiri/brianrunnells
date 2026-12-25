@@ -94,6 +94,14 @@ export const sideProjects = {
         },
       ],
     },
+    {
+      name: '3-DPO',
+      summary:
+        'A Mac app for my 3D printer. Describe a part to an AI agent, nudge it around in 3D, and print it without ever opening the slicer. Still on the workbench.',
+      links: [
+        { label: 'Ask for a part', url: 'https://3dpo.brianrunnells.com/' },
+      ],
+    },
   ],
 };
 
