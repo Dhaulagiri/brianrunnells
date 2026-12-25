@@ -60,6 +60,9 @@ imports in `index.astro`, and probably a test.
 - **Scripts find their hooks via `data-*` attributes** (`data-era`,
   `data-marquee-pause`, `data-guestbook`, `data-heroku-view`…). Interactive toys
   ship `disabled` and are enabled only after listeners attach.
+- **Project sites live in their own repositories** and are served from
+  subdomains; README, "Project sites", has the arrangement. They link back to
+  `/#projects`, so keep that id on the Side Projects section.
 - **Comments explain _why_, in prose.** Match that voice — the existing ones are
   the style guide.
 - **`prefers-reduced-motion` must reveal everything immediately.**

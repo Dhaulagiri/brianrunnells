@@ -4,6 +4,9 @@
  * see CONTENT-SOURCES.md for the source and scope of those claims.
  */
 
+/** Project sites live on their own subdomains, so links between them need this. */
+export const origin = 'https://brianrunnells.com';
+
 export const profile = {
   name: 'Brian Runnells',
   /** Photo location shown beside the wordmark in the hero. */
@@ -66,6 +69,7 @@ export const eras = [
   { id: 'era-6', name: 'Next', years: '→', label: 'Next' },
 ];
 
+/** The index of project sites too: each one links back here. See the README. */
 export const sideProjects = {
   heading: 'A few things I’m making after hours.',
   introduction:
@@ -84,7 +88,10 @@ export const sideProjects = {
       summary:
         'A Mac and iPhone app that files the live recordings you own by the night they were played, plays a set start to finish, and saves the jams you want to hear again.',
       links: [
-        { label: 'Find the jam again', url: 'https://jam-cache.vercel.app/' },
+        {
+          label: 'Find the jam again',
+          url: 'https://jam-cache.brianrunnells.com/',
+        },
       ],
     },
   ],

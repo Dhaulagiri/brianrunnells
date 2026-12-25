@@ -1,5 +1,10 @@
 ---
-import { sideProjects } from '../../data/site';
+import { origin, sideProjects } from '../../data/site';
+
+/* Projects on a subdomain are rooms in this house, so they open in place. Only
+   links that leave get a new tab and the outbound arrow. */
+const isOurs = (url: string) =>
+  new URL(url).hostname.endsWith(`.${new URL(origin).hostname}`);
 ---
 
 <section
@@ -8,7 +13,8 @@ import { sideProjects } from '../../data/site';
   data-era="5"
   aria-labelledby="era-5-heading"
 >
-  <div class="era-inner sp-inner" data-reveal>
+  {/* Project sites link back to /#projects, which outlives era numbering. */}
+  <div id="projects" class="era-inner sp-inner" data-reveal>
     <h2 id="era-5-heading">{sideProjects.heading}</h2>
     <p class="sp-introduction">{sideProjects.introduction}</p>
 
@@ -25,9 +31,15 @@ import { sideProjects } from '../../data/site';
           <ul class="sp-links" aria-label={`${project.name} links`}>
             {project.links.map((link) => (
               <li>
-                <a href={link.url} target="_blank" rel="noopener noreferrer">
-                  {link.label} <span aria-hidden="true">↗</span>
-                </a>
+                {isOurs(link.url) ? (
+                  <a href={link.url}>
+                    {link.label} <span aria-hidden="true">→</span>
+                  </a>
+                ) : (
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>
