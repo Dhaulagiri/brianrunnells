@@ -65,6 +65,11 @@ of Helios.
   six months earlier. The page links to it without naming its co-author, who
   was a byline on the post rather than a contributor to the system.
 
+- **Brian's own commits:** the homepage says 884 commits to Helios, read from
+  the GitHub contributors API for `hashicorp/design-system` on December 22,
+  2026, when he was fifth by count. The number is baked into the copy, so
+  refresh it when editing that line. "Release pipeline" and "icons" come from
+  the titles of his 2022 pull requests.
 - **Contribution model:** Helios deliberately did not run an open contribution
   model. The page does not claim that product teams contributed to the system,
   and the credit line names the Design Systems team only. Brian's account,

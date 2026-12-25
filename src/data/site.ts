@@ -17,6 +17,23 @@ export const profile = {
   /** Two lines, not a paragraph: who, then how to read the page. */
   introduction:
     'I build design systems, developer tools, and the teams behind them. Currently frontend engineering and design at HashiCorp, now part of IBM.',
+  /**
+   * The two halves of the job, either side of a half moon. Work evidence only:
+   * after-hours projects belong further down. Sources for the figures are in
+   * docs/helios-content-notes.md.
+   */
+  halves: [
+    {
+      claim: 'I lead the team.',
+      evidence:
+        'Nearly 40 people in design engineering. More than 100 designers and engineers have built on Helios, the design system we made.',
+    },
+    {
+      claim: 'I build the thing.',
+      evidence:
+        '884 commits to Helios, from its release pipeline to its icons. Before that, the shared components behind Heroku’s Dashboard.',
+    },
+  ],
   featuredWork: {
     label: 'Read the Helios case study',
     url: '/work/helios/',
@@ -27,7 +44,9 @@ export const profile = {
 };
 
 export const heroImage = {
-  src: '/images/longs-dawn.jpeg',
+  src: '/images/longs-dawn.webp',
+  width: 1600,
+  height: 1068,
   alt: 'The Diamond on Longs Peak before dawn',
 };
 
@@ -91,6 +110,25 @@ export const sideProjects = {
         {
           label: 'Find the jam again',
           url: 'https://jam-cache.brianrunnells.com/',
+        },
+      ],
+    },
+    {
+      name: 'Ember, for people and agents',
+      summary:
+        'Open source components that handle the keyboard and screen reader work, a renderer for interfaces sent by AI agents, and a test of whether the ones AI builds can be used without a mouse.',
+      links: [
+        {
+          label: 'ember-ui-sdk',
+          url: 'https://github.com/Dhaulagiri/ui-sdk-ember',
+        },
+        {
+          label: 'ember-a2ui',
+          url: 'https://github.com/Dhaulagiri/ember-a2ui',
+        },
+        {
+          label: 'ember-board',
+          url: 'https://github.com/Dhaulagiri/ember-board',
         },
       ],
     },
@@ -296,9 +334,10 @@ export const heliosCaseStudy = {
     'How we built HashiCorp’s Helios Design System, from replacing the old system to supporting product teams across the company.',
   back: { label: 'Back to the timeline', url: '/#era-4' },
   kicker: 'Case study · HashiCorp',
-  heading: 'Building Helios.',
+  /* The page sets the final full stop as a full moon. */
+  heading: 'HashiCorp already had a design system. I argued for starting over.',
   introduction:
-    'I joined HashiCorp in 2021 to build the design system and accessibility practice. How we would do that was still an open question. I pushed to replace the existing system and hired and led the team behind Helios across engineering, design, and accessibility.',
+    'I joined in 2021 to build the design system and accessibility practice. How we would do that was still an open question. I pushed to replace what was there, then hired and led the team behind its replacement, Helios.',
   role: 'Public launch · January 2023',
   outcomesLabel: 'Helios in use',
   outcomes: [
